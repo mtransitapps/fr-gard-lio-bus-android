@@ -5,39 +5,14 @@
     "direction_finder_enabled": true,
     "direction_headsign_cleaners": [
         {
-            "regex": "(?U)^([^-\\s]+\\s*[-\\s+]\\s*)+([^-\\s]+)$",
-            "replacement": "$2",
-            "comment": "Keep only after last '-' or ' '"
+            "regex": "--",
+            "replacement": "-",
+            "comment": "Replace double dash with single dash"
         },
         {
-            "regex": "Tarascon",
-            "ignore_case": true,
-            "is_word": true,
-            "replacement": "Tarascon-sur-Ariège"
-        },
-        {
-            "regex": "Montsegur",
-            "ignore_case": true,
-            "is_word": true,
-            "replacement": "Montségur"
-        },
-        {
-            "regex": "(Girons|St Girons|Saint Girons)",
-            "ignore_case": true,
-            "is_word": true,
-            "replacement": "St-Girons"
-        },
-        {
-            "regex": "(Lary|St Lary|Saint Lary)",
-            "ignore_case": true,
-            "is_word": true,
-            "replacement": "St-Lary"
-        },
-        {
-            "regex": "(Lizier|St Lizier|Saint Lizier)",
-            "ignore_case": true,
-            "is_word": true,
-            "replacement": "St-Lizier"
+            "comment": "Keep only after last '-'",
+            "regex": "(?U)^([^-]+\\s*[-]\\s*)+([^-]+)$",
+            "replacement": "$2"
         }
     ],
     "trip_headsign_remove_via": true,
